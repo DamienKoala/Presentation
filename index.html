@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Présentation Reveal.js par CDN</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.css" id="theme">
+
+    <style>
+        /* Ciblage des titres avec vos couleurs spécifiques */
+        .reveal h1 {
+            color: #A71E26; /* Ocre */
+            font-size: 4.5rem !important; /* Ajout de !important pour garantir la surcharge */
+        }
+        .reveal h2 {
+            color: #009BAA; /* Rivière */
+            font-size: 3.5rem !important;
+        }
+        .reveal h3 {
+            color: #2D3C4B; /* Roche */
+            font-size: 2.5rem !important;
+        }
+        /* Amélioration de la lisibilité du texte sur les images */
+        .reveal p, .reveal ul {
+            /* Fixe l'opacité à 0.1 pour un fond très léger */
+            background-color: rgba(255, 255, 255, 0.1); 
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* 1 & 2. Neutraliser le centrage Flexbox et retirer le padding */
+        .reveal .slides > section {
+
+            /* Retrait du padding (marge cachée) */
+            padding: 0 !important; 
+            /* Assure que l'alignement de tout contenu non-flex (comme le texte des titres) est à gauche */
+            text-align: left; 
+        }
+        
+        /* 3. Style pour les éléments positionnés de manière absolue */
+        .position-fixe {
+            position: absolute;
+            /* Ajout d'une petite marge pour que le texte ne soit pas collé au bord (20px) */
+            padding: 20px; 
+            z-index: 10;
+        }
+        
+        /* 4. Ajout d'une marge aux éléments non positionnés pour un meilleur espacement */
+        /* Note : Le positionnement absolu sur la diapo 2 prend le dessus sur cette règle. */
+        .reveal .slides > section > h1, 
+        .reveal .slides > section > h2,
+        .reveal .slides > section > h3,
+        .reveal .slides > section > p {
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+
+
+        .image-positionnee {
+                position: absolute;
+                /* Assurez-vous que l'image est au-dessus des autres éléments si nécessaire */
+                z-index: 10; 
+                /* Ajoutez un fond léger et une ombre si vous voulez qu'elle ressorte */
+                background-color: rgba(255, 255, 255, 0.0);
+                padding: 10px;
+                border-radius: 8px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.0);
+    	}
+
+
+	/* RÈGLE 1 : Masque le pied de page lorsque le body a la classe 'no-footer' */
+	body.no-footer #pied-de-page {
+    		display: none;
+	}
+
+        /* Style pour le bandeau en pied de page */
+            #pied-de-page {
+                /* Positionnement Fixe (reste sur l'écran lors du changement de slide) */
+                position: fixed;
+                bottom: 0; /* Ancrage au bas de l'écran */
+                left: 0;   /* Ancrage au coin gauche */
+        
+                /* Dimensions et apparence */
+                width: 100%; /* S'étend sur toute la largeur */
+                background-color: #87CEDC; /* Couleur de fond (Ciel) */
+                color: #2D3C4B; /* Couleur du texte */
+                padding: 10px 20px; /* Espace autour du texte */
+                text-align: left; /* Centrage horizontal du texte dans le bandeau */
+        
+                /* Assure que le bandeau est au-dessus des diapositives */
+                z-index: 0; 
+        
+                /* Optionnel : Ajustement de la police */
+                font-size: 0.9em;
+		font-family: "Source Sans Pro", Helvetica, sans-serif;
+            }
+
+    </style>
+
+
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section 
+                data-background-image="prez/ppt1.png"
+                data-background-size="cover" 
+                data-background-position="center center"
+		data-state="no-footer">
+
+                <div class="position-fixe" style="top: 50%; left: 5%; width: 85%;">
+		<br>
+                <h1>Diapositive 1 : Le Début</h1>
+		
+                <h2>Une Nouvelle Approche</h2>
+                <p>
+                    Le contenu de cette diapositive devrait maintenant être aligné en haut à gauche
+                    grâce à la suppression du centrage et du padding par défaut.
+                </p>
+                <h3>Prêt à Commencer ?</h3>
+                </div>
+            </section>
+
+            <section 
+                data-background-image="" 
+                data-background-size="cover"
+                data-background-transition="none">
+
+                <div class="image-positionnee" style="top: 0px; right: 0px; width: 300px;">
+    			<img src="prez/aih.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="image-positionnee" style="top: 50px; left: 0px; width: 100px;">
+    			<img src="prez/tilde.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="position-fixe" style="top: 50%; left: 10%; width: 85%;"> 
+                    <br>
+                    <h1>La Mise en Page Absolue</h1>
+                    <h2>Diapositive 2 : La Mise en Page</h2>
+
+                    <h3>Détails Techniques</h3>
+                    <p>
+                        L'utilisation de `position: absolute` combinée à `padding: 0 !important` sur la section permet
+                        de caler ce bloc exactement dans le coin supérieur gauche.
+                    </p>
+                    <ul>
+                        <li>Le style des titres H1, H2 et H3 est personnalisé.</li>
+                        <li class="fragment fade-in">L'image de fond **ppt2.png** est bien ajustée à l'écran.</li>
+                        <li class="fragment fade-in">La navigation fonctionne sans serveur local grâce au CDN.</li>
+                    </ul>
+                    <h1>Merci !</h1>
+                </div>
+            </section>
+
+            <section>
+		<section 
+                data-background-image="" 
+                data-background-size="cover"
+                data-background-transition="none">
+
+                <div class="image-positionnee" style="top: 0px; right: 0px; width: 300px;">
+    			<img src="prez/aih.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="image-positionnee" style="top: 50px; left: 0px; width: 100px;">
+    			<img src="prez/tilde.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="position-fixe" style="top: 50%; left: 10%; width: 85%;"> 
+                    <br>
+
+                    <h1>La Mise en Page Absolue</h1>
+                    <h2>Diapositive 3 : La Mise en Page</h2>
+                    <h3>Détails Techniques</h3>
+                    <p>
+                        Texte.
+                    </p>
+                    <ul>
+                        <li>Le style des titres H1, H2 et H3 est personnalisé.</li>
+                        <li class="fragment fade-in">L'image de fond **ppt2.png** est bien ajustée à l'écran.</li>
+                        <li class="fragment fade-in">La navigation fonctionne sans serveur local grâce au CDN.</li>
+                    </ul>
+
+
+                </div>
+		</section>
+
+		<section 
+                data-background-image="" 
+                data-background-size="cover"
+                data-background-transition="none">
+
+                <div class="image-positionnee" style="top: 0px; right: 0px; width: 300px;">
+    			<img src="prez/aih.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="image-positionnee" style="top: 50px; left: 0px; width: 100px;">
+    			<img src="prez/tilde.png" alt="Description de l'image" style="width: 100%; height: auto; border-radius: 5px;">
+    			<p style="font-size: 0.8em; text-align: center; margin-top: 5px;"> </p>
+		</div>
+
+                <div class="position-fixe" style="top: 50%; left: 10%; width: 85%;"> 
+                    <br>
+
+                    <h1>La Mise en Page Absolue</h1>
+                    <h2>Diapositive 3.1 : La Mise en Page</h2>
+                    <h3>détails</h3>
+                    <p>
+                        Texte.
+                    </p>
+
+
+            	</section>
+
+	</section>
+
+
+
+        </div>
+    </div>
+
+    <footer id="pied-de-page">
+        <p>Alpes Isère Habitat</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+
+    <script>
+        Reveal.initialize({
+            hash: true,
+            progress: true,
+            history: true,
+            center: false, // Maintenu à 'false' pour éviter le centrage global
+            transition: "convex",
+            autoAnimate: true,
+            slideNumber: 'c/t', 
+            width: "100%",  // Ajout pour améliorer l'adaptation du fond d'écran
+            height: "100%", // Ajout pour améliorer l'adaptation du fond d'écran
+        });
+    </script>
+
+
+
+</body>
+</html>
